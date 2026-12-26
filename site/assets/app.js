@@ -168,14 +168,14 @@ function openFromHash() {
 
 /**
  * 畫出整個頁面。
- * @param {{profile: object|null, semesters: object[], notes: object[]}} data projects.json 的內容；semesters 由新到舊。
+ * @param {{profile: object|null, semesters: object[], notes: object[]}} data projects.json 的內容；semesters 由新到舊，featured 的區塊一律用大圖卡片。
  * @returns {void}
  */
 function render({ profile, semesters, notes }) {
   const sections = semesters.map((semester, index) => {
     semester.projects.forEach((project) => projects.set(project.id, project));
-    const body = index === 0
-      ? el('div', { class: 'cards' }, ...semester.projects.map(card))
+    const body = index === 0 || semester.featured
+      ? el('div', { class: 'cards keep' }, ...semester.projects.map(card))
       : el('div', { class: 'rows' }, ...semester.projects.map(row));
     return { id: `s-${semester.id}`, name: semester.name, node: group(`s-${semester.id}`, semester.name, semester.period, body) };
   });

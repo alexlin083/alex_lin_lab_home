@@ -53,6 +53,8 @@ main { display: flex; flex-direction: column; gap: clamp(48px, 6vw, 68px); }
 
 /* 最新學期：大圖卡片 */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 40px; }
+/* 只有一張專案卡片時不撐滿整行，寬度和其他區塊的卡片一致。 */
+.cards.keep { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
 .card { position: relative; display: flex; flex-direction: column; gap: 20px; }
 .frame { background: var(--tint); border-radius: 20px; padding: clamp(18px, 2.6vw, 32px) clamp(18px, 2.6vw, 32px) 0; overflow: hidden; }
 .frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 8px 8px 0 0; margin-bottom: -10px; transition: transform .22s ease-out; }

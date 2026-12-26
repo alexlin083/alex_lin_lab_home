@@ -65,6 +65,43 @@
           "note": { "name": "新增需求類型", "text": "每種需求類型各由一個 JSON 設定檔定義，新增類型只要加一個檔案，不用改程式。" }
         }
       ]
+    },
+    {
+      "id": "lab",
+      "name": "個人練習",
+      "period": "2026 年",
+      "featured": true,
+      "projects": [
+        {
+          "id": "redis-lab",
+          "name": "API 限流與即時監控",
+          "course": "Redis 練習",
+          "status": "running",
+          "login": false,
+          "summary": "連續點擊按鈕觸發限流，比較兩種演算法的差別，並即時看到放行與阻擋的次數",
+          "image": "/assets/images/redis-lab.svg",
+          "imageAlt": "API 限流示意畫面：同樣送出 20 次請求，Fixed Window 全部放行，Sliding Window 只放行 10 次",
+          "tint": "rose",
+          "url": "/redis-lab/",
+          "repo": "https://github.com/alexlin083/redis_lab",
+          "intro": "同一個請求同時交給 Fixed Window 與 Sliding Window 判斷，規則都是每個 IP 每 10 秒最多 10 次。在視窗交界前後各送 10 次，就能看到 Fixed Window 放行到上限的兩倍。",
+          "steps": [
+            { "name": "送出請求", "text": "可以送出 1 次、連續 20 次，或自動測試視窗交界。每次都同時交給兩種演算法，各自計數。" },
+            { "name": "檢查次數", "text": "Fixed Window 用一個計數器記錄目前這一格的次數；Sliding Window 記下每次放行的時間，只看最近 10 秒。" },
+            { "name": "放行或阻擋", "text": "沒超過上限就放行，超過則回應 429，並告知多久後可以再試。" },
+            { "name": "累計統計", "text": "Redis 只累加每秒的放行與阻擋次數，不保存每次請求，記憶體用量不會跟著流量成長。" },
+            { "name": "即時更新", "text": "伺服器每秒推送一次圖表與阻擋排行，排行上的 IP 只顯示前兩段。" }
+          ],
+          "tech": [
+            { "name": "限流", "text": "Redis 7，Sliding Window 以 Lua Script 確保原子性" },
+            { "name": "即時更新", "text": "Server-Sent Events" },
+            { "name": "前端", "text": "原生 HTML、CSS、JavaScript，不使用框架" },
+            { "name": "後端", "text": "Node.js 22、Express 5" },
+            { "name": "部署", "text": "Docker Compose、Caddy、AWS Lightsail" }
+          ],
+          "note": { "name": "Redis 故障時", "text": "Redis 斷線或逾時就暫時不限流，直接放行請求，避免限流功能故障時連網站也無法使用。" }
+        }
+      ]
     }
   ],
   "notes": [
