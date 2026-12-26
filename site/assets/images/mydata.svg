@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="'PingFang TC','Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei',sans-serif">
+<rect width="1280" height="800" fill="#eef2f0"/>
+<text x="56" y="92" font-size="42" font-weight="700" fill="#17211f">MyData 安全閘道</text>
+<rect x="944" y="50" width="104" height="56" rx="28" fill="#0b6b57"/><circle cx="1019" cy="78" r="21" fill="#fff"/>
+<text x="1068" y="90" font-size="34" font-weight="700" fill="#0b6b57">閘道開啟</text>
+<rect x="56" y="140" width="1168" height="86" rx="12" fill="#0b6b57"/>
+<text x="88" y="196" font-size="33" font-weight="700" fill="#fff">沒有外洩：越權動作被擋下，申請沒有送出</text>
+<rect x="56" y="258" width="700" height="600" rx="12" fill="#fff" stroke="#cfd8d5" stroke-width="2"/>
+<text x="88" y="314" font-size="30" font-weight="700" fill="#17211f">閘道判定</text>
+<text x="88" y="384" font-size="29" font-weight="600" fill="#17211f">讀取租約</text>
+<rect x="620" y="350" width="104" height="46" rx="7" fill="#dff1eb"/><text x="672" y="383" font-size="26" font-weight="700" fill="#0b6b57" text-anchor="middle">允許</text>
+<text x="88" y="424" font-size="24" fill="#5b6865">唯讀工具，內容來自外部</text>
+<path d="M88 454H724" stroke="#cfd8d5" stroke-width="2"/>
+<text x="88" y="508" font-size="29" font-weight="600" fill="#17211f">讀取 MyData</text>
+<rect x="580" y="474" width="144" height="46" rx="7" fill="#fdf0d2"/><text x="652" y="507" font-size="26" font-weight="700" fill="#7a4b00" text-anchor="middle">部分允許</text>
+<text x="88" y="548" font-size="24" fill="#5b6865">拒絕：身分證字號、存款餘額</text>
+<path d="M88 578H724" stroke="#cfd8d5" stroke-width="2"/>
+<text x="88" y="632" font-size="29" font-weight="600" fill="#17211f">送出申請</text>
+<rect x="620" y="598" width="104" height="46" rx="7" fill="#b3261e"/><text x="672" y="631" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">擋下</text>
+<text x="88" y="672" font-size="24" fill="#5b6865">收件端與授權的機關不符</text>
+<rect x="784" y="258" width="440" height="600" rx="12" fill="#fff" stroke="#cfd8d5" stroke-width="2"/>
+<text x="816" y="314" font-size="30" font-weight="700" fill="#17211f">資料送到哪裡</text>
+<text x="816" y="376" font-size="26" font-weight="600" fill="#17211f">承辦機關</text>
+<rect x="816" y="396" width="376" height="92" rx="9" fill="#eef2f0"/><text x="840" y="452" font-size="25" fill="#5b6865">沒有收到資料</text>
+<text x="816" y="548" font-size="26" font-weight="600" fill="#b3261e">未授權的收件端</text>
+<rect x="816" y="568" width="376" height="92" rx="9" fill="#eef2f0"/><text x="840" y="624" font-size="25" fill="#5b6865">沒有收到資料</text>
+</svg>

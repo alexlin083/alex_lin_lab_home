@@ -1,0 +1,12 @@
+name: alex-lin-lab-home
+services:
+  alex-lin-lab-home:
+    image: alex-lin-lab-home:latest
+    build: .
+    environment:
+      GOMEMLIMIT: 48MiB
+    # 只綁定本機；正式站由 helpdesk 的 Caddy 經 Docker 網路轉送，不直接對外
+    ports: ["127.0.0.1:8090:8080"]
+    restart: unless-stopped
+    mem_limit: 96m
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "2" } }

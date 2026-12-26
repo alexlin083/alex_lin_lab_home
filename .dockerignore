@@ -1,0 +1,7 @@
+.git
+deploy
+docs
+tests
+*.md
+.DS_Store
+**/.DS_Store

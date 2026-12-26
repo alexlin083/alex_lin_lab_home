@@ -1,0 +1,33 @@
+# 首頁容器自己的 Caddy：只在 Docker 網路內提供 HTTP；網域與 HTTPS 由 helpdesk 的 Caddy 處理。
+{
+	auto_https off
+	admin off
+	persist_config off
+}
+
+:8080 {
+	encode zstd gzip
+	root * /srv
+
+	header {
+		# 每次都向伺服器確認有沒有新版，更新專案清單後重新整理就看得到。
+		Cache-Control "no-cache"
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# 只提供首頁與 /assets/ 底下存在的檔案，其他一律 404。
+	@page path /
+	handle @page {
+		rewrite * /index.html
+		file_server
+	}
+	handle /assets/* {
+		file_server
+	}
+	handle {
+		respond "Not found" 404
+	}
+}

@@ -1,0 +1,12 @@
+{
+  "name": "alex-lin-lab-home",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "alex-lin-lab.com 首頁（純靜態，沒有套件相依）",
+  "scripts": {
+    "test": "node --test",
+    "dev": "docker compose up --build"
+  },
+  "engines": { "node": ">=22" }
+}

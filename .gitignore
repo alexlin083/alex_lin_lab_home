@@ -1,0 +1,8 @@
+.DS_Store
+.env
+.env.*
+*.pem
+*.tar
+*.log
+deploy/hd.env
+node_modules/

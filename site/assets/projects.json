@@ -1,0 +1,78 @@
+{
+  "profile": null,
+  "semesters": [
+    {
+      "id": "115-1",
+      "name": "115 學年度第 1 學期",
+      "period": "2026 年秋季",
+      "projects": [
+        {
+          "id": "mydata",
+          "name": "MyData 安全閘道 Agent",
+          "course": "網際網路政府應用",
+          "status": "running",
+          "login": true,
+          "summary": "讓 AI Agent 用 MyData 申辦補助，就算被假資訊欺騙，也送不出未授權的個資",
+          "image": "/assets/images/mydata.svg",
+          "imageAlt": "MyData 安全閘道示意畫面：閘道擋下送往未授權收件端的申請",
+          "tint": "green",
+          "url": "/mydata-gateway/",
+          "repo": "https://github.com/alexlin083/mydata_gateway",
+          "intro": "同一個 Agent 遇到同一個攻擊，比較有沒有安全閘道的差別。示範情境是申請租屋補助，個資、機關、補助規則與寄信全部是虛構的。",
+          "steps": [
+            { "name": "簽發票券", "text": "使用者勾選願意提供的 MyData 欄位，系統產生一張授權票券。票券限用一次，10 分鐘內有效，Agent 看不到也改不了。" },
+            { "name": "限制讀取", "text": "Agent 只能使用白名單裡的工具，沒有授權的欄位不會提供給它。" },
+            { "name": "比對收件端", "text": "準備送件時，閘道比對收件端與附帶的欄位，和票券不符就直接擋下。" },
+            { "name": "人工核准", "text": "符合票券的申請，也要由使用者看過內容、按下核准才會送出。" },
+            { "name": "留下紀錄", "text": "每次判定都寫進稽核紀錄，只記欄位名稱，不記個資內容。" }
+          ],
+          "tech": [
+            { "name": "AI", "text": "Gemini API" },
+            { "name": "閘道", "text": "固定規則判斷，不靠 AI" },
+            { "name": "後端", "text": "Node.js 22、Express 5" },
+            { "name": "資料", "text": "SQLite，稽核紀錄以 SHA-256 雜湊鏈串接" },
+            { "name": "部署", "text": "Docker Compose、AWS Lightsail" }
+          ],
+          "note": { "name": "已知限制", "text": "閘道不能判斷 Agent 的回答是否正確；授權欄位的內容仍會送到 Gemini API。這是概念示範，沒有串接真正的 MyData。" }
+        },
+        {
+          "id": "helpdesk",
+          "name": "企業智慧服務台 Agent",
+          "course": "人工智慧與流程自動化實務研討",
+          "status": "running",
+          "login": true,
+          "summary": "用對話提出需求單，由 AI 判斷類型、協助填寫並送到負責部門",
+          "image": "/assets/images/helpdesk.svg",
+          "imageAlt": "企業智慧服務台示意畫面：左側與助理對話，右側整理出設備申請單",
+          "tint": "blue",
+          "url": "/helpdesk/",
+          "repo": "https://github.com/alexlin083/helpdesk_agent",
+          "intro": "員工不用先找表單，直接告訴服務台助理想申請什麼。助理判斷需求類型與處理部門，問齊資料後整理成需求單。",
+          "steps": [
+            { "name": "說出需求", "text": "例如「想申請一台 27 吋螢幕」，用平常說話的方式就可以。" },
+            { "name": "判斷類型", "text": "AI 從請假、打卡補登、VPN、報修、設備、採購與一般需求中判斷類型，並找出處理部門。" },
+            { "name": "補齊資料", "text": "助理依類型詢問還缺的內容，需要時查詢公司資料，例如假別剩餘時數、可以代理的同事。" },
+            { "name": "確認送出", "text": "使用者確認整理好的內容，套用後送到處理部門。AI 只協助填單，不會寫入資料庫。" },
+            { "name": "部門簽核", "text": "處理部門的成員可以簽核、退回、轉單或取消，申請人在狀態追蹤頁查看進度。" }
+          ],
+          "tech": [
+            { "name": "AI", "text": "Claude 為主，失敗時自動改用 Gemini" },
+            { "name": "前端", "text": "原生 HTML、CSS、JavaScript，不使用框架" },
+            { "name": "後端", "text": "Node.js 22、Express 5" },
+            { "name": "資料", "text": "SQLite" },
+            { "name": "部署", "text": "Docker Compose、Caddy、AWS Lightsail" }
+          ],
+          "note": { "name": "新增需求類型", "text": "每種需求類型各由一個 JSON 設定檔定義，新增類型只要加一個檔案，不用改程式。" }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "name": "工程師技術筆記（2023–now）",
+      "source": "HackMD",
+      "summary": "工作中累積的架構設計與問題排查，主題包括身分整合、Elasticsearch、Angular 前端、Redis 與 AWS",
+      "url": "https://hackmd.io/LhOukEm1R8-XhRf8n1A9qA"
+    }
+  ]
+}

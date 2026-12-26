@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alex Lin Lab</title>
+  <meta name="description" content="Alex Lin 的專案與技術筆記">
+  <meta property="og:title" content="Alex Lin Lab">
+  <meta property="og:description" content="Alex Lin 的專案與技術筆記">
+  <meta property="og:url" content="https://alex-lin-lab.com/">
+  <link rel="canonical" href="https://alex-lin-lab.com/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <!-- 必須在樣式之前執行，避免載入時先閃過另一種色系 -->
+  <script src="/assets/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <h1>Alex Lin Lab</h1>
+      <fieldset class="theme">
+        <legend>色系</legend>
+        <label><input type="radio" name="theme" value="light"><span>淺色</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>深色</span></label>
+      </fieldset>
+    </header>
+    <section id="profile" class="profile" aria-label="個人簡介" hidden></section>
+    <nav id="toc" class="toc" aria-label="頁面內容" hidden></nav>
+    <main id="content"><noscript><p>這個頁面需要 JavaScript 才能顯示專案清單。</p><p><a href="/mydata-gateway/">MyData 安全閘道 Agent</a></p><p><a href="/helpdesk/">企業智慧服務台 Agent</a></p></noscript></main>
+    <footer id="version" class="version"></footer>
+  </div>
+  <dialog id="drawer" class="drawer" aria-labelledby="drawer-title"></dialog>
+</body>
+</html>
